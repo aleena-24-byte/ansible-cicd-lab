@@ -1,0 +1,17 @@
+---
+dependency:
+  name: galaxy
+
+driver:
+  name: podman
+
+platforms:
+  - name: molecule-instance
+    image: docker.io/python:3.12-slim
+    pre_build_image: true
+
+provisioner:
+  name: ansible
+
+verifier:
+  name: testinfra

@@ -3,5 +3,8 @@ exclude_paths:
   - .github/
   - molecule/
 
+rulesdir:
+  - custom_lint_rules
+
 warn_list:
   - experimental

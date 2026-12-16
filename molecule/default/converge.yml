@@ -1,0 +1,11 @@
+---
+- name: Converge
+  hosts: all
+  gather_facts: false
+
+  tasks:
+    - name: Create validation file
+      ansible.builtin.file:
+        path: /tmp/molecule-test
+        state: touch
+        mode: "0644"
