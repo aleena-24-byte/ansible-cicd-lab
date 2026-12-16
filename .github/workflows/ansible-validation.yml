@@ -1,0 +1,35 @@
+---
+name: Ansible Validation Pipeline
+
+"on":
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Dependencies
+        run: |
+          pip install ansible-core
+          pip install ansible-lint
+          pip install yamllint
+
+      - name: YAML Validation
+        run: yamllint .
+
+      - name: Ansible Lint
+        run: ansible-lint playbooks/site.yml
+
+      - name: Ansible Syntax Check
+        run: ansible-playbook playbooks/site.yml --syntax-check
