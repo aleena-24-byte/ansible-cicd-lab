@@ -1,0 +1,10 @@
+---
+- name: Validate Ansible Pipeline
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  tasks:
+    - name: Display validation message
+      ansible.builtin.debug:
+        msg: "Ansible CI/CD Pipeline Validation Successful"

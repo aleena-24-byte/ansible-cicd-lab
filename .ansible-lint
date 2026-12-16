@@ -1,0 +1,7 @@
+---
+exclude_paths:
+  - .github/
+  - molecule/
+
+warn_list:
+  - experimental
