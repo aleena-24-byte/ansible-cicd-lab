@@ -9,6 +9,8 @@ name: Ansible Validation Pipeline
 jobs:
   validate:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
 
     steps:
       - name: Checkout Repository
@@ -21,15 +23,36 @@ jobs:
 
       - name: Install Dependencies
         run: |
-          pip install ansible-core
-          pip install ansible-lint
-          pip install yamllint
+          python -m pip install \
+            ansible-core ansible-lint yamllint
+
+      - name: Create Reports Directory
+        run: mkdir -p reports
 
       - name: YAML Validation
-        run: yamllint .
+        shell: bash
+        run: |
+          yamllint . 2>&1 | tee reports/yamllint.log
+          exit ${PIPESTATUS[0]}
 
-      - name: Ansible Lint
-        run: ansible-lint playbooks/site.yml
+      - name: Ansible Lint and Custom Rules
+        shell: bash
+        run: |
+          ansible-lint playbooks/site.yml \
+            2>&1 | tee reports/ansible-lint.log
+          exit ${PIPESTATUS[0]}
 
       - name: Ansible Syntax Check
-        run: ansible-playbook playbooks/site.yml --syntax-check
+        shell: bash
+        run: |
+          ansible-playbook playbooks/site.yml \
+            --syntax-check 2>&1 | tee reports/syntax.log
+          exit ${PIPESTATUS[0]}
+
+      - name: Upload Validation Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ansible-validation-reports
+          path: reports/
+          if-no-files-found: warn
