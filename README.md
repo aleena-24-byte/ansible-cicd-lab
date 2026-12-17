@@ -119,3 +119,18 @@ Production Deployment
 - Multi-environment testing
 - Notification integration (Teams/Slack/Email)
 - Automated production deployment approval workflows
+
+
+#Pending requirements
+
+1. Molecule regression tests
+
+Execute developer-defined tests and fail the Pull Request when existing behavior breaks.
+
+2. Complete artifact collection
+
+Add actual Molecule and Pytest results alongside the validation logs.
+
+3. Team lead approval
+
+Configure branch protection so passing required checks and an authorized reviewer approval are necessary before merging.
