@@ -19,12 +19,37 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.14"
 
-      - name: Install Dependencies
+      - name: Install Podman
         run: |
+          sudo apt-get update
+          sudo apt-get install -y podman
+          podman --version
+
+      - name: Install Python Dependencies
+        run: |
+          python -m pip install --upgrade pip
           python -m pip install \
-            ansible-core ansible-lint yamllint
+            "ansible-core==2.22.1" \
+            ansible-lint \
+            yamllint \
+            "molecule==26.12.0" \
+            "molecule-podman==2.0.3" \
+            "testinfra==6.0.0"
+
+          python -m pip check
+
+      - name: Install Ansible Collections
+        run: |
+          ansible-galaxy collection install \
+            -r requirements.yml
+
+      - name: Verify Environment
+        run: |
+          ansible --version
+          molecule --version
+          podman --version
 
       - name: Create Reports Directory
         run: mkdir -p reports
@@ -32,22 +57,61 @@ jobs:
       - name: YAML Validation
         shell: bash
         run: |
+          set -o pipefail
           yamllint . 2>&1 | tee reports/yamllint.log
-          exit ${PIPESTATUS[0]}
 
       - name: Ansible Lint and Custom Rules
         shell: bash
         run: |
+          set -o pipefail
           ansible-lint playbooks/site.yml \
             2>&1 | tee reports/ansible-lint.log
-          exit ${PIPESTATUS[0]}
 
       - name: Ansible Syntax Check
         shell: bash
         run: |
+          set -o pipefail
           ansible-playbook playbooks/site.yml \
             --syntax-check 2>&1 | tee reports/syntax.log
-          exit ${PIPESTATUS[0]}
+
+      - name: Install Molecule Compatibility Fix
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import importlib.util
+
+          spec = importlib.util.find_spec("molecule_podman")
+
+          if spec is None or spec.origin is None:
+              raise RuntimeError("molecule-podman package not found")
+
+          folder = Path(spec.origin).parent / "playbooks"
+
+          old = "when: (lookup('env', 'HOME'))"
+          new = "when: lookup('env', 'HOME') | length > 0"
+
+          for filename in ("create.yml", "destroy.yml"):
+              path = folder / filename
+
+              if not path.exists():
+                  raise FileNotFoundError(path)
+
+              content = path.read_text()
+
+              if old in content:
+                  path.write_text(content.replace(old, new))
+                  print(f"Patched: {filename}")
+              elif new in content:
+                  print(f"Already fixed: {filename}")
+              else:
+                  print(f"No matching conditional found: {filename}")
+          PY
+
+      - name: Molecule Test
+        shell: bash
+        run: |
+          set -o pipefail
+          molecule test 2>&1 | tee reports/molecule.log
 
       - name: Upload Validation Reports
         if: always()

@@ -5,7 +5,7 @@
 
   tasks:
     - name: Create validation file
-      ansible.builtin.file:
-        path: /tmp/molecule-test
-        state: touch
+      ansible.builtin.copy:
+        dest: /tmp/molecule-test
+        content: "Molecule validation successful\n"
         mode: "0644"
