@@ -119,3 +119,22 @@ Production Deployment
 - Multi-environment testing
 - Notification integration (Teams/Slack/Email)
 - Automated production deployment approval workflows
+
+
+#Pending requirements
+
+1. Fix Molecule compatibility
+
+My existing molecule-podman plugin fails during container creation. I must fix this rather than skip the Molecule quality gate. The Ansible 2.19 downgrade did not resolve it.
+
+2. Molecule regression tests
+
+Execute developer-defined tests and fail the Pull Request when existing behavior breaks.
+
+3. Complete artifact collection
+
+Add actual Molecule and Pytest results alongside the validation logs.
+
+4. Team lead approval
+
+Configure branch protection so passing required checks and an authorized reviewer approval are necessary before merging.
