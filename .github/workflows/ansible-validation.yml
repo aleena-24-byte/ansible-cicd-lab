@@ -74,6 +74,13 @@ jobs:
           ansible-playbook playbooks/site.yml \
             --syntax-check 2>&1 | tee reports/syntax.log
 
+      - name: Collect Environment Information
+        if: always()
+        run: |
+          podman --version > reports/podman-version.log 2>&1
+          molecule --version > reports/molecule-version.log 2>&1
+          ansible --version > reports/ansible-version.log 2>&1
+
       - name: Install Molecule Compatibility Fix
         run: |
           python - <<'PY'
@@ -107,7 +114,7 @@ jobs:
                   print(f"No matching conditional found: {filename}")
           PY
 
-      - name: Molecule Test
+      - name: Molecule Regression Tests
         shell: bash
         run: |
           set -o pipefail
