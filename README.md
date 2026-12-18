@@ -111,6 +111,7 @@ Production Deployment
 - Automated regression testing
 - Audit-ready validation artifacts
 - Controlled and reviewed infrastructure changes
+- Rule set for default/main branch to protect it.
 
 ## Future Enhancements
 
@@ -119,4 +120,6 @@ Production Deployment
 - Multi-environment testing
 - Notification integration (Teams/Slack/Email)
 - Automated production deployment approval workflows
+
+
 
