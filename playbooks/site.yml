@@ -1,10 +1,39 @@
 ---
-- name: Validate Ansible Pipeline
+- name: Validate automation baseline on localhost
   hosts: localhost
   connection: local
   gather_facts: false
-
+  vars:
+    validation_dir: /tmp/ansible-ci-lab
   tasks:
-    - name: Display validation message
-      ansible.builtin.debug:
-        msg: "Ansible CI/CD Pipeline Validation Successful"
+    - name: Create validation directory
+      ansible.builtin.file:
+        path: "{{ validation_dir }}"
+        state: directory
+        mode: "0755"
+      tags:
+        - validation
+
+    - name: Install expected baseline content
+      ansible.builtin.copy:
+        dest: "{{ validation_dir }}/validation.conf"
+        content: "pipeline=ready\nregression=enabled\n"
+        mode: "0644"
+      tags:
+        - validation
+
+    - name: Read validation baseline
+      ansible.builtin.slurp:
+        src: "{{ validation_dir }}/validation.conf"
+      register: baseline
+      tags:
+        - validation
+
+    - name: Assert baseline values
+      ansible.builtin.assert:
+        that:
+          - "'pipeline=ready' in (baseline.content | b64decode)"
+          - "'regression=enabled' in (baseline.content | b64decode)"
+        fail_msg: Validation baseline failed
+      tags:
+        - validation

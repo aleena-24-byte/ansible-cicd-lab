@@ -1,11 +1,20 @@
 ---
-- name: Converge
+- name: Apply regression baseline inside Molecule instance
   hosts: all
   gather_facts: false
-
   tasks:
-    - name: Create validation file
+    - name: Create application smoke-test directory
+      ansible.builtin.file:
+        path: /tmp/ansible-ci-lab
+        state: directory
+        mode: "0755"
+      tags:
+        - regression
+
+    - name: Write versioned application baseline
       ansible.builtin.copy:
-        dest: /tmp/molecule-test
-        content: "Molecule validation successful\n"
+        dest: /tmp/ansible-ci-lab/validation.conf
+        content: "pipeline=ready\nregression=enabled\n"
         mode: "0644"
+      tags:
+        - regression
