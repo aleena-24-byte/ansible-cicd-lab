@@ -1,8 +1,8 @@
 ---
-- name: Bad Example
+- name: Intentionally invalid example for lint demonstrations
   hosts: localhost
   gather_facts: false
-
   tasks:
-    - name: Run shell command
-      ansible.builtin.shell: echo "test"
+    - name: Show banned shell task
+      ansible.builtin.shell: echo "bad"
+      ignore_errors: true
