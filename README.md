@@ -121,5 +121,79 @@ Production Deployment
 - Notification integration (Teams/Slack/Email)
 - Automated production deployment approval workflows
 
+# Jenkins CI/CD Integration
 
+This project also uses Jenkins to automate the validation and testing of Ansible playbooks through a CI pipeline. The pipeline ensures that configuration changes are validated before they are considered ready for deployment.
+
+1. Jenkins Pipeline Overview
+
+The Jenkins pipeline is defined in the Jenkinsfile at the root of the repository.
+
+It automates the following stages:
+
+Checkout | Retrieves source code from GitHub.
+Setup Python Environment | Creates a Python virtual environment and installs required dependencies.
+Install Ansible Collections | Installs collections defined in requirements.yml.
+Verify Environment | Checks Ansible, Molecule and Podman versions.
+YAML Validation | Validates YAML files using Yamllint.
+Ansible Lint | Checks Ansible playbooks against linting rules.
+Ansible Syntax Check | Validates playbook syntax using Ansible.
+Molecule Regression Tests | Executes automated tests using Molecule and Podman.
+
+2. Tools and Technologies
+Jenkins – CI pipeline automation.
+Git and GitHub – Source code management.
+Ansible Core – Configuration management and automation.
+Ansible Lint – Ansible code quality checks.
+Yamllint – YAML syntax and formatting validation.
+Molecule – Ansible role testing framework.
+Podman – Container runtime for Molecule tests.
+Python Virtual Environment – Isolated dependency management.
+
+3. GitHub Webhook Integration
+
+Jenkins is integrated with GitHub using a webhook to trigger builds automatically whenever changes are pushed to the repository's main branch.
+
+Workflow:
+
+Developers create and modify code in a feature branch.
+Changes are committed and pushed to GitHub.
+The feature branch is merged into main.
+GitHub sends a webhook notification to Jenkins.
+Jenkins automatically triggers the pipeline.
+All validation and regression testing stages execute.
+Jenkins reports the final build status.
+
+4. Pipeline Execution
+
+The pipeline can also be triggered manually from the Jenkins dashboard using Build Now.
+
+The pipeline executes the following validation commands:
+
+bash
+yamllint .
+ansible-lint playbooks/site.yml
+ansible-playbook playbooks/site.yml --syntax-check
+molecule test
+
+5. Build Reports
+
+Jenkins archives pipeline logs as build artifacts.
+
+The following reports are generated:
+
+yamllint.log
+ansible-lint.log
+syntax.log
+molecule.log
+
+These reports help identify YAML formatting issues, Ansible lint violations, syntax errors and Molecule test failures.
+
+6. Pipeline Result
+
+The pipeline was successfully executed after merging the feature branch into the main branch.
+
+Result: All configured CI stages completed successfully.
+
+This demonstrates automated GitHub-to-Jenkins integration and continuous validation of Ansible automation code.
 
