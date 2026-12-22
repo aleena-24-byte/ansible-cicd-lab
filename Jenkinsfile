@@ -36,6 +36,28 @@ pipeline {
                         "testinfra==6.0.0"
 
                     python -m pip check
+                    echo "Applying molecule-podman HOME conditional compatibility fix..."
+                    python - <<'PY'
+                    from pathlib import Path
+                    import sysconfig
+
+                    package_file = (
+                        Path(sysconfig.get_paths()["purelib"])
+                        / "molecule_podman/playbooks/destroy.yml"
+                    )
+
+                    content = package_file.read_text()
+
+                    old = "when: (lookup('env', 'HOME'))"
+                    new = "when: lookup('env', 'HOME') | length > 0"
+
+                    if old not in content:
+                        raise SystemExit(f"Expected condition not found in {package_file}")
+
+                    package_file.write_text(content.replace(old, new))
+
+                    print("Successfully patched molecule-podman destroy.yml")
+                    PY
                 '''
             }
         }
