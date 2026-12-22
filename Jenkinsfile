@@ -38,31 +38,34 @@ pipeline {
                     python -m pip check
                     echo "Applying molecule-podman HOME conditional compatibility fix..."
                     python - <<'PY'
-from pathlib import Path
-import sysconfig
+from pathlib import Path import sysconfig
 
-package_file = (
-    Path(sysconfig.get_paths()["purelib"])
-    / "molecule_podman/playbooks/destroy.yml"
-)
+package_dir = ( Path(sysconfig.get_paths()["purelib"]) / "molecule_podman/playbooks" )
+
+files = ["create.yml", "destroy.yml"]
+
+old = "when: (lookup('env', 'HOME'))" new = "when: lookup('env', 'HOME') | length > 0"
+
+for filename in files: package_file = package_dir / filename
+
 
 if not package_file.is_file():
     raise SystemExit(f"Package file not found: {package_file}")
 
 content = package_file.read_text()
 
-old = "when: (lookup('env', 'HOME'))"
-new = "when: lookup('env', 'HOME') | length > 0"
-
 if old in content:
     package_file.write_text(content.replace(old, new))
-    print("Successfully patched molecule-podman destroy.yml")
+    print(f"Successfully patched {filename}")
+
 elif new in content:
-    print("Compatibility fix already applied")
+    print(f"{filename} is already patched")
+
 else:
     raise SystemExit(
         f"Expected HOME condition not found in {package_file}"
     )
+print("All molecule-podman compatibility fixes completed.")
 PY
                 '''
             }
