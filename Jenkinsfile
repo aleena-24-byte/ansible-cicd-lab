@@ -38,7 +38,8 @@ pipeline {
                     python -m pip check
                     echo "Applying molecule-podman HOME conditional compatibility fix..."
                     python - <<'PY'
-from pathlib import Path import sysconfig
+from pathlib import Path 
+import sysconfig
 
 package_dir = ( Path(sysconfig.get_paths()["purelib"]) / "molecule_podman/playbooks" )
 
