@@ -131,14 +131,21 @@ The Jenkins pipeline is defined in the Jenkinsfile at the root of the repository
 
 It automates the following stages:
 
-Checkout | Retrieves source code from GitHub.
-Setup Python Environment | Creates a Python virtual environment and installs required dependencies.
-Install Ansible Collections | Installs collections defined in requirements.yml.
-Verify Environment | Checks Ansible, Molecule and Podman versions.
-YAML Validation | Validates YAML files using Yamllint.
-Ansible Lint | Checks Ansible playbooks against linting rules.
-Ansible Syntax Check | Validates playbook syntax using Ansible.
-Molecule Regression Tests | Executes automated tests using Molecule and Podman.
+-Checkout | Retrieves source code from GitHub.
+
+-Setup Python Environment | Creates a Python virtual environment and installs required dependencies.
+
+-Install Ansible Collections | Installs collections defined in requirements.yml.
+
+-Verify Environment | Checks Ansible, Molecule and Podman versions.
+
+-YAML Validation | Validates YAML files using Yamllint.
+
+-Ansible Lint | Checks Ansible playbooks against linting rules.
+
+-Ansible Syntax Check | Validates playbook syntax using Ansible.
+
+-Molecule Regression Tests | Executes automated tests using Molecule and Podman.
 
 2. Tools and Technologies
 Jenkins – CI pipeline automation.
@@ -156,13 +163,13 @@ Jenkins is integrated with GitHub using a webhook to trigger builds automaticall
 
 Workflow:
 
-Developers create and modify code in a feature branch.
-Changes are committed and pushed to GitHub.
-The feature branch is merged into main.
-GitHub sends a webhook notification to Jenkins.
-Jenkins automatically triggers the pipeline.
-All validation and regression testing stages execute.
-Jenkins reports the final build status.
+-Developers create and modify code in a feature branch.
+-Changes are committed and pushed to GitHub.
+-The feature branch is merged into main.
+-GitHub sends a webhook notification to Jenkins.
+-Jenkins automatically triggers the pipeline.
+-All validation and regression testing stages execute.
+-Jenkins reports the final build status.
 
 4. Pipeline Execution
 
