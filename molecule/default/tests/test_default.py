@@ -17,3 +17,9 @@ def test_baseline_content_has_not_regressed(host):
     contents = host.file("/tmp/ansible-ci-lab/validation.conf").content_string
     assert "pipeline=ready" in contents.splitlines()
     assert "regression=enabled" in contents.splitlines()
+
+def test_configuration_file_not_empty(host):
+    config = host.file("/tmp/ansible-ci-lab/validation.conf")
+
+    assert config.size > 0
+
