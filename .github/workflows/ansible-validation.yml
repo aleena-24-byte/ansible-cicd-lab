@@ -155,4 +155,3 @@ jobs:
           name: ansible-validation-reports
           path: reports/
           if-no-files-found: warn
-
