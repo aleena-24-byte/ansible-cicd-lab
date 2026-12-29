@@ -1,5 +1,9 @@
 # Ansible Playbook Testing Pipeline
 
+Author : Aleena Naz M. Mulla
+
+Date : 24 Dec, 2026
+
 ## Overview
 
 This project implements a CI/CD pipeline for validating Ansible playbooks before they are merged into the main or production branch. The pipeline is designed to improve automation quality, enforce development standards, and prevent faulty infrastructure changes from reaching production environments.
@@ -205,8 +209,4 @@ Result: All configured CI stages completed successfully.
 This demonstrates automated GitHub-to-Jenkins integration and continuous validation of Ansible automation code.
 
 
-
-
-Author : Aleena Naz M. Mulla
-Date : 24 Dec, 2026
 
