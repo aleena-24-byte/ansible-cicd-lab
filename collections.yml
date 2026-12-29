@@ -1,4 +1,9 @@
 ---
 collections:
-  - name: containers.podman
-  - name: ansible.posix
+  - name: https://github.com/containers/ansible-podman-collections.git
+    type: git
+    version: main
+
+  - name: https://github.com/ansible-collections/ansible.posix.git
+    type: git
+    version: main
