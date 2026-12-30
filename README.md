@@ -4,6 +4,8 @@ Author : Aleena Naz M. Mulla
 
 Date : 24 Dec, 2026
 
+Company : Kuberox
+
 ## Overview
 
 This project implements a CI/CD pipeline for validating Ansible playbooks before they are merged into the main or production branch. The pipeline is designed to improve automation quality, enforce development standards, and prevent faulty infrastructure changes from reaching production environments.
